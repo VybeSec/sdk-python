@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vybesec"
+version = "0.1.10"
+description = "VybeSec server-side monitoring for Python."
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+  "requests>=2.31.0"
+]
+
+[project.urls]
+Homepage = "https://vybesec.com"

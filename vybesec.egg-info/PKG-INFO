@@ -1,0 +1,49 @@
+Metadata-Version: 2.4
+Name: vybesec
+Version: 0.1.10
+Summary: VybeSec server-side monitoring for Python.
+Project-URL: Homepage, https://vybesec.com
+Requires-Python: >=3.8
+Description-Content-Type: text/markdown
+Requires-Dist: requests>=2.31.0
+
+# vybesec
+
+Server-side error monitoring for Python backends (FastAPI/Flask/Django).
+
+## Install
+
+```bash
+pip install vybesec
+```
+
+## Init
+
+```python
+from vybesec import init, capture_exception
+
+init(
+    key="pk_live_YOUR_KEY",
+    platform="other",
+    environment="production",
+)
+```
+
+## Manual capture
+
+```python
+try:
+    raise ValueError("boom")
+except Exception as exc:
+    capture_exception(exc, route="/api/checkout", method="POST", status_code=500)
+```
+
+## FastAPI middleware
+
+```python
+from fastapi import FastAPI
+from vybesec.middleware import VybesecMiddleware
+
+app = FastAPI()
+app.add_middleware(VybesecMiddleware)
+```
